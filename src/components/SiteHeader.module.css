@@ -1,0 +1,150 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: 0 1px 0 rgba(17, 36, 31, 0.03);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.brand:hover .mark {
+  transform: rotate(-5deg);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--lime);
+  box-shadow: 0 8px 18px -10px rgba(14, 35, 29, 0.7);
+  transition: transform 180ms ease;
+}
+
+.mark svg {
+  width: 1.22rem;
+  height: 1.22rem;
+}
+
+.name {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.62);
+  list-style: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.83rem;
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.navLink:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.navActive {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.navActive:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+@media (max-width: 480px) {
+  .inner {
+    gap: 0.4rem;
+    min-height: 62px;
+  }
+
+  .brand {
+    gap: 0.45rem;
+  }
+
+  .name {
+    font-size: 1.08rem;
+  }
+
+  .navList {
+    gap: 0.1rem;
+    padding: 0.2rem;
+  }
+
+  .navLink {
+    padding: 0.38rem 0.52rem;
+    font-size: 0.74rem;
+  }
+
+  .mark {
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 9px;
+  }
+
+  .mark svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .navLink {
+    padding: 0.36rem 0.44rem;
+    font-size: 0.7rem;
+  }
+
+  .name {
+    font-size: 1rem;
+  }
+}

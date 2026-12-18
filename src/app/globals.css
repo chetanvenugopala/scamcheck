@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+/* Tailwind design tokens (shadcn-style names) mapped to the ScamCheck palette. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #fffdf8;
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--bg-deep);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--accent-soft);
+  --color-accent-foreground: var(--accent-ink);
+  --color-destructive: var(--high);
+  --color-destructive-foreground: #fffdf8;
+  --color-border: #d9d2c3;
+  --color-input: #c9c1b0;
+  --color-ring: var(--accent);
+
+  --font-sans: var(--font-dm-sans), "DM Sans", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia,
+    "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+}
+
+@theme {
+  --animate-dash-flow: dash-flow 1.4s linear infinite;
+}
+
+:root {
+  --bg: #f5f1e8;
+  --bg-deep: #ece6d9;
+  --surface: #fffdf8;
+  --surface-2: #f8f5ee;
+
+  --ink: #11241f;
+  --ink-soft: #3f4e49;
+  --ink-muted: #67736e;
+  --ink-faint: #8e9893;
+
+  --line: rgba(17, 36, 31, 0.1);
+  --line-strong: rgba(17, 36, 31, 0.18);
+
+  --accent: #0f6b57;
+  --accent-strong: #0b5545;
+  --accent-ink: #0a4437;
+  --accent-soft: #e2f3ec;
+  --accent-border: #b5dfd0;
+  --accent-ring: rgba(15, 107, 87, 0.15);
+
+  --lime: #d6f36a;
+
+  --low: #0c7257;
+  --low-bg: #e4f5ee;
+  --low-border: #b6e2d1;
+  --medium: #9a5906;
+  --medium-bg: #fff1d6;
+  --medium-border: #f0d096;
+  --high: #bd293e;
+  --high-bg: #fde8ea;
+  --high-border: #f3b9c2;
+
+  --risk-color: var(--accent);
+  --risk-bg: var(--accent-soft);
+  --risk-border: var(--accent-border);
+  --risk-track: #ebe6db;
+
+  --shadow-sm: 0 14px 30px -24px rgba(14, 38, 31, 0.5),
+    0 1px 2px rgba(14, 38, 31, 0.05);
+  --shadow-md: 0 28px 55px -34px rgba(14, 38, 31, 0.38),
+    0 1px 2px rgba(14, 38, 31, 0.04);
+
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  a,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .site-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 520px at 88% -8%, rgba(214, 243, 106, 0.34), transparent 62%),
+      radial-gradient(900px 540px at -12% 10%, rgba(15, 107, 87, 0.09), transparent 60%),
+      linear-gradient(180deg, #f8f4ec 0%, var(--bg) 44%, #f1ede3 100%);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  /* Shared cards and text helpers --------------------------------------- */
+
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.69rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--accent-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 0.46rem;
+    height: 0.46rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(15, 107, 87, 0.12);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Risk colour variables, used by any component with a risk-* class ------ */
+
+  .risk-low {
+    --risk-color: var(--low);
+    --risk-bg: var(--low-bg);
+    --risk-border: var(--low-border);
+  }
+
+  .risk-medium {
+    --risk-color: var(--medium);
+    --risk-bg: var(--medium-bg);
+    --risk-border: var(--medium-border);
+  }
+
+  .risk-high {
+    --risk-color: var(--high);
+    --risk-bg: var(--high-bg);
+    --risk-border: var(--high-border);
+  }
+
+  /* Buttons -------------------------------------------------------------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.35rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.52;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fffdf8;
+    box-shadow:
+      0 14px 24px -16px rgba(15, 107, 87, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-strong);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn-ghost {
+    border-color: var(--line-strong);
+    background: transparent;
+    color: var(--ink-soft);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--ink-soft);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .btn-small {
+    min-height: 2.3rem;
+    padding: 0 0.82rem;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+  }
+
+  /* Loading bits --------------------------------------------------------- */
+
+  .spinner {
+    display: inline-block;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  .spinner-dark {
+    border-color: var(--line-strong);
+    border-top-color: var(--accent);
+  }
+
+  .skeleton {
+    display: block;
+    border-radius: 8px;
+    background: linear-gradient(
+      100deg,
+      var(--surface-2) 20%,
+      #f0ece2 40%,
+      var(--surface-2) 60%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+/* Animations ------------------------------------------------------------- */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

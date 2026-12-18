@@ -1,0 +1,83 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 2.4rem;
+  background: rgba(239, 234, 222, 0.5);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.brandBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: none;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.mark svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.brandName {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.tagline {
+  margin: 0.2rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 66ch;
+}
+
+.note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.meta {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 860px) {
+  .inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3rem;
+  }
+
+  .notes {
+    justify-self: end;
+  }
+}
