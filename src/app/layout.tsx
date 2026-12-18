@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -48,6 +49,7 @@ export default function RootLayout({
       </head>
       <body className={`${dmSans.variable} ${fraunces.variable}`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
