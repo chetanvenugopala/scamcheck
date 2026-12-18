@@ -191,7 +191,7 @@ Errors are JSON too:
 - **Plain-English output.** Every finding has a title, a reason, a weight and evidence such as matched words, link hosts or registration dates.
 - **Browser-only history.** The six most recent checks stay in `localStorage`. Nothing is stored on the server.
 - **Landing page and app in one deployment.** `/` uses an animated workflow hero and an endless brand ticker. `/examples` uses the shared app header and footer, with redirects from `/checker`, `/app` and `/scan`.
-- **Full-page aquarium checker.** `/check` is a pixel-art aquarium rendered on a canvas that fills the whole viewport, edge to edge and under the glass header. The chat box floats inside the water. Submitting a message adds your bubble and a reply bubble with the risk level, reasons and link info. Results scroll in the same chat box, and the history panel sits below it.
+- **Full-page aquarium checker.** `/check` is a pixel-art aquarium rendered on a canvas that fills the whole viewport, edge to edge and under the glass header. A slim prompt bar floats near the bottom of the water. Submitting a message shows your message bubble and a reply card with the risk level, score, reasons and link info. The result card scrolls when long and closes to show the aquarium again. Recent checks live in a small history button near the top right.
 - **Simple shield logo.** One clean lime-on-teal shield mark is used in the header, footer, hero, checker, README and favicon (`src/app/icon.svg`).
 - **Mobile-first UI.** Landing, checker and examples work on phones and desktops. The aquarium stays full-bleed on both, and the chat box fills the width on small screens.
 
@@ -283,7 +283,7 @@ src/
     page.tsx                       landing page (server shell)
     (app)/layout.tsx               app header and footer for /examples
     (app)/examples/page.tsx        examples page (server shell)
-    check/page.tsx                 full-page aquarium checker with glass header and footer
+    check/page.tsx                 full-page aquarium checker with glass header
     api/check/route.ts             POST /api/check
     globals.css                    Tailwind import, light and dark tokens, ticker and shared styles
     icon.svg                       ScamCheck favicon and brand mark

@@ -7,7 +7,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, History, X, Heart } from "lucide-react";
 import type { QuickSample } from "@/data/samples";
 import {
   HISTORY_LIMIT,
@@ -18,16 +18,16 @@ import {
 import { MAX_MESSAGE_LENGTH } from "@/lib/limits";
 import { isRiskReport } from "@/lib/report";
 import type { RiskReport } from "@/rules/types";
-import { BrandMark } from "./BrandMark";
 import { ChatReport } from "./ChatReport";
 import { HistoryList } from "./HistoryList";
-import { SparklesIcon } from "./icons";
 import { AquariumPrompt } from "./ui/aquarium-prompt";
 import styles from "./Checker.module.css";
 
 interface CheckerProps {
   samples: readonly QuickSample[];
 }
+
+const REPO_URL = "https://github.com/chetanvenugopala/scamcheck";
 
 function makeId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -45,34 +45,71 @@ export function Checker({ samples }: CheckerProps) {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [historyReady, setHistoryReady] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const historyWrapRef = useRef<HTMLDivElement>(null);
+
   const formRef = useRef<HTMLFormElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  // History lives only in this browser.
   useEffect(() => {
     setHistory(readHistory());
     setHistoryReady(true);
   }, []);
 
-  function revealResult() {
-    if (typeof window === "undefined") return;
+  useEffect(() => {
+    if (!historyOpen) return;
+    function handlePointerDown(event: PointerEvent) {
+      if (
+        historyWrapRef.current &&
+        !historyWrapRef.current.contains(event.target as Node)
+      ) {
+        setHistoryOpen(false);
+      }
+    }
+    function handleKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.key === "Escape") setHistoryOpen(false);
+    }
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [historyOpen]);
+
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+    textarea.style.height = "auto";
+    const next = Math.min(textarea.scrollHeight, 120);
+    textarea.style.height = `${Math.max(40, next)}px`;
+  }, [text]);
+
+  function scrollToBottom() {
     window.setTimeout(() => {
-      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 80);
+      if (threadRef.current) {
+        threadRef.current.scrollTop = threadRef.current.scrollHeight;
+      }
+    }, 60);
   }
 
   async function runCheck(messageOverride?: string) {
     const message = (messageOverride ?? text).trim();
     if (!message) {
       setError("Paste a message or link to check.");
+      setSubmittedText(null);
+      setResult(null);
       return;
     }
     if (loading) return;
 
     setSubmittedText(message);
     setResult(null);
-    setLoading(true);
     setError(null);
+    setLoading(true);
+    setHistoryOpen(false);
 
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 15_000);
@@ -123,7 +160,7 @@ export function Checker({ samples }: CheckerProps) {
         return next;
       });
       setActiveId(entry.id);
-      revealResult();
+      scrollToBottom();
     } catch (caught) {
       const aborted =
         caught instanceof Error && caught.name === "AbortError";
@@ -134,7 +171,7 @@ export function Checker({ samples }: CheckerProps) {
             ? caught.message
             : "Something went wrong. Please try again.",
       );
-      revealResult();
+      scrollToBottom();
     } finally {
       window.clearTimeout(timeout);
       setLoading(false);
@@ -146,9 +183,11 @@ export function Checker({ samples }: CheckerProps) {
     if (error) setError(null);
   }
 
-  function handleClearInput() {
-    setText("");
+  function handleCloseResult() {
+    setSubmittedText(null);
+    setResult(null);
     setError(null);
+    setActiveId(null);
   }
 
   function handlePickSample(sample: QuickSample) {
@@ -164,7 +203,8 @@ export function Checker({ samples }: CheckerProps) {
     setResult(entry.result);
     setError(null);
     setActiveId(entry.id);
-    revealResult();
+    setHistoryOpen(false);
+    scrollToBottom();
   }
 
   function handleClearHistory() {
@@ -185,99 +225,79 @@ export function Checker({ samples }: CheckerProps) {
     }
   }
 
-  const nearLimit = text.length > MAX_MESSAGE_LENGTH - 400;
   const canSend = text.trim().length > 0 && !loading;
+  const showThread = Boolean(submittedText || loading || error || result);
 
   return (
     <div className={styles.page}>
       <AquariumPrompt />
-      <div className={styles.content}>
-        <section className={styles.chatShell} aria-label="ScamCheck checker">
-          <header className={styles.chatHead}>
-            <div className={styles.identity}>
-              <BrandMark className={styles.avatar} />
-              <div className={styles.identityText}>
-                <h1 className={styles.chatName}>ScamCheck</h1>
-                <p className={styles.chatStatus}>
-                  <span className={styles.onlineDot} aria-hidden="true" />
-                  Live check · private
-                </p>
-              </div>
-            </div>
-            <span className={styles.ruleChip}>11 rules</span>
-          </header>
 
-          <div className={styles.thread} aria-live="polite">
-            {!submittedText && !result && !loading && !error ? (
-              <div className={`${styles.row} ${styles.rowBot}`}>
-                <BrandMark className={styles.bubbleAvatar} />
-                <div className={`${styles.bubble} ${styles.botBubble}`}>
-                  <p className={styles.welcomeTitle}>
-                    Send a message or link.
-                  </p>
-                  <p className={styles.welcomeText}>
-                    ScamCheck will check the links, domain records, brand
-                    lookalikes and wording, then explain the risk in plain
-                    English.
-                  </p>
-                  <div className={styles.legend} aria-hidden="true">
-                    <span>
-                      <i className={`${styles.legendDot} ${styles.dotLow}`} />
-                      Low
-                    </span>
-                    <span>
-                      <i className={`${styles.legendDot} ${styles.dotMedium}`} />
-                      Medium
-                    </span>
-                    <span>
-                      <i className={`${styles.legendDot} ${styles.dotHigh}`} />
-                      High
-                    </span>
-                  </div>
+      <div className={styles.layer}>
+        <div className={styles.topBar}>
+          {historyReady && history.length > 0 ? (
+            <div ref={historyWrapRef} className={styles.historyWrap}>
+              <button
+                type="button"
+                className={styles.historyButton}
+                onClick={() => setHistoryOpen((value) => !value)}
+                aria-expanded={historyOpen}
+                aria-label="Recent checks"
+              >
+                <History className={styles.topIcon} aria-hidden="true" />
+                <span>{history.length}</span>
+              </button>
+              {historyOpen ? (
+                <div className={styles.historyPopover}>
+                  <HistoryList
+                    entries={history}
+                    activeId={activeId}
+                    onSelect={handleSelectHistory}
+                    onClear={handleClearHistory}
+                  />
                 </div>
-              </div>
-            ) : null}
+              ) : null}
+            </div>
+          ) : null}
 
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.supportButton}
+          >
+            <Heart className={styles.topIcon} aria-hidden="true" />
+            <span className={styles.supportLabel}>Support</span>
+          </a>
+
+        </div>
+
+        {showThread ? (
+          <div ref={threadRef} className={styles.thread} aria-live="polite">
             {submittedText ? (
-              <div className={`${styles.row} ${styles.rowUser}`}>
-                <div
-                  className={`${styles.bubble} ${styles.userBubble}`}
-                  aria-label="Message you sent"
-                >
+              <div className={styles.rowUser}>
+                <div className={styles.userBubble} aria-label="Message you sent">
                   {submittedText}
                 </div>
               </div>
             ) : null}
 
             {loading ? (
-              <div className={`${styles.row} ${styles.rowBot}`}>
-                <BrandMark className={styles.bubbleAvatar} />
-                <div className={`${styles.bubble} ${styles.botBubble}`}>
+              <div className={styles.rowBot}>
+                <div className={styles.botBubble}>
                   <p className={styles.loadingLine}>
-                    <span
-                      className="spinner spinner-dark"
-                      aria-hidden="true"
-                    />
+                    <span className="spinner spinner-dark" aria-hidden="true" />
                     Checking links, domains and wording…
-                  </p>
-                  <p className={styles.loadingHint}>
-                    Domain age can take a few seconds. If the lookup does not
-                    answer, the other rules still finish the check.
                   </p>
                 </div>
               </div>
             ) : null}
 
             {!loading && error ? (
-              <div
-                ref={resultRef}
-                className={`${styles.row} ${styles.rowBot} ${styles.anchor}`}
-              >
-                <BrandMark className={styles.bubbleAvatar} />
+              <div ref={resultRef} className={styles.rowBot}>
                 <div
                   id="check-error"
                   role="alert"
-                  className={`${styles.bubble} ${styles.botBubble} ${styles.errorBubble}`}
+                  className={`${styles.botBubble} ${styles.errorBubble}`}
                 >
                   <p className={styles.errorTitle}>Check failed</p>
                   <p className={styles.errorText}>{error}</p>
@@ -286,111 +306,76 @@ export function Checker({ samples }: CheckerProps) {
             ) : null}
 
             {!loading && !error && result ? (
-              <div
-                ref={resultRef}
-                className={`${styles.row} ${styles.rowBot} ${styles.anchor}`}
-              >
-                <BrandMark className={styles.bubbleAvatar} />
-                <div
-                  className={`${styles.bubble} ${styles.botBubble} ${styles.resultBubble} risk-${result.risk}`}
-                >
+              <div ref={resultRef} className={styles.rowBot}>
+                <div className={`${styles.resultCard} risk-${result.risk}`}>
+                  <button
+                    type="button"
+                    className={styles.closeButton}
+                    onClick={handleCloseResult}
+                    aria-label="Close result"
+                  >
+                    <X className={styles.closeIcon} aria-hidden="true" />
+                  </button>
                   <ChatReport result={result} />
                 </div>
               </div>
             ) : null}
           </div>
-
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className={styles.composer}
-          >
-            <label htmlFor="message" className="sr-only">
-              Message or link to check
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              rows={3}
-              value={text}
-              onChange={(event) => handleChange(event.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="Paste an SMS, WhatsApp message or link…"
-              maxLength={MAX_MESSAGE_LENGTH}
-              disabled={loading}
-              spellCheck={false}
-              autoCapitalize="off"
-              autoCorrect="off"
-              aria-invalid={error ? true : undefined}
-              aria-describedby={error ? "check-error" : "check-hint"}
-              className={styles.textarea}
-            />
-            <div className={styles.composerBar}>
-              <span className={styles.counter} data-near-limit={nearLimit}>
-                {text.length.toLocaleString("en-IN")} /{" "}
-                {MAX_MESSAGE_LENGTH.toLocaleString("en-IN")}
-              </span>
-              {text.length > 0 && !loading ? (
-                <button
-                  type="button"
-                  className={styles.clearButton}
-                  onClick={handleClearInput}
-                >
-                  Clear
-                </button>
-              ) : null}
-              <button
-                type="submit"
-                disabled={!canSend}
-                aria-label={loading ? "Checking message" : "Check message"}
-                className={styles.sendButton}
-              >
-                {loading ? (
-                  <span className={styles.sendSpinner} aria-hidden="true" />
-                ) : (
-                  <ArrowUp className={styles.sendIcon} aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </form>
-
-          <div className={styles.underBox}>
-            <p id="check-hint" className={styles.hint}>
-              Your message is not stored on our servers. Press Ctrl or Cmd +
-              Enter to check.
-            </p>
-            <div className={styles.samples}>
-              <span className={styles.samplesLabel}>
-                <SparklesIcon className={styles.samplesIcon} />
-                Try an example:
-              </span>
-              <div className={styles.sampleList}>
-                {samples.map((sample) => (
-                  <button
-                    key={sample.id}
-                    type="button"
-                    className={styles.sampleChip}
-                    disabled={loading}
-                    onClick={() => handlePickSample(sample)}
-                  >
-                    {sample.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {historyReady ? (
-          <div className={styles.historyWrap}>
-            <HistoryList
-              entries={history}
-              activeId={activeId}
-              onSelect={handleSelectHistory}
-              onClear={handleClearHistory}
-            />
-          </div>
         ) : null}
+
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          className={styles.composer}
+        >
+          <label htmlFor="message" className="sr-only">
+            Message or link to check
+          </label>
+          <textarea
+            ref={textareaRef}
+            id="message"
+            name="message"
+            rows={1}
+            value={text}
+            onChange={(event) => handleChange(event.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Paste a message or link to check…"
+            maxLength={MAX_MESSAGE_LENGTH}
+            disabled={loading}
+            spellCheck={false}
+            autoCapitalize="off"
+            autoCorrect="off"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "check-error" : undefined}
+            className={styles.textarea}
+          />
+          <button
+            type="submit"
+            disabled={!canSend}
+            aria-label={loading ? "Checking message" : "Check message"}
+            className={styles.sendButton}
+          >
+            {loading ? (
+              <span className={styles.sendSpinner} aria-hidden="true" />
+            ) : (
+              <ArrowUp className={styles.sendIcon} aria-hidden="true" />
+            )}
+          </button>
+        </form>
+
+        <div className={styles.chips}>
+          {samples.map((sample) => (
+            <button
+              key={sample.id}
+              type="button"
+              className={styles.chip}
+              disabled={loading}
+              onClick={() => handlePickSample(sample)}
+            >
+              {sample.label}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

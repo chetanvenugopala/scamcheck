@@ -17,7 +17,6 @@ export default function CheckPage() {
       <main>
         <Checker samples={QUICK_SAMPLES} />
       </main>
-      <SiteFooter variant="glass" />
     </div>
   );
 }
