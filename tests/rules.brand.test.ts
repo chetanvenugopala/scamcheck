@@ -1,6 +1,18 @@
 import { describe, expect, it } from "vitest";
+import { BRANDS } from "@/data/brands";
 import { lookalikeDomainRule } from "@/rules/brand/lookalike-domain";
 import { runRule } from "./helpers";
+
+describe("protected brand list", () => {
+  it("has 39 brands with unique ids, official domains and name tokens", () => {
+    expect(BRANDS).toHaveLength(39);
+    expect(new Set(BRANDS.map((brand) => brand.id)).size).toBe(BRANDS.length);
+    for (const brand of BRANDS) {
+      expect(brand.domains.length, brand.id).toBeGreaterThan(0);
+      expect(brand.tokens.length, brand.id).toBeGreaterThan(0);
+    }
+  });
+});
 
 describe("lookalikeDomainRule", () => {
   it("flags a brand name inside a different domain as a strong signal", async () => {
@@ -42,6 +54,20 @@ describe("lookalikeDomainRule", () => {
     ["amazn.in", "Amazon"],
     ["hdfcc.com", "HDFC Bank"],
     ["sb1.xyz", "SBI"],
+    ["bluedart-tracking.xyz", "Blue Dart"],
+    ["vi-kyc.xyz", "Vi"],
+    ["myvi-kyc.xyz", "Vi"],
+    ["netflix-billing.top", "Netflix"],
+    ["microsoft-login.xyz", "Microsoft"],
+    ["apple-id-verify.xyz", "Apple"],
+    ["whatsapp-verify.top", "WhatsApp"],
+    ["telegram-premium.xyz", "Telegram"],
+    ["bigbasket-offer.xyz", "BigBasket"],
+    ["nykaa-sale.top", "Nykaa"],
+    ["meesho-refund.xyz", "Meesho"],
+    ["makemytrip-offer.xyz", "MakeMyTrip"],
+    ["snapdeal-prize.xyz", "Snapdeal"],
+    ["dominos-offer.xyz", "Domino's"],
   ])("flags %s as a %s lookalike", async (hostname, brandName) => {
     const findings = await runRule(
       lookalikeDomainRule,
@@ -72,6 +98,23 @@ describe("lookalikeDomainRule", () => {
     "https://www.jio.com/",
     "https://www.irctc.co.in/",
     "https://www.licindia.in/",
+    "https://www.bluedart.com/",
+    "https://www.myvi.in/",
+    "https://www.vi.in/",
+    "https://www.netflix.com/",
+    "https://www.microsoft.com/",
+    "https://www.apple.com/",
+    "https://apps.apple.com/app/example",
+    "https://www.whatsapp.com/",
+    "https://web.whatsapp.com/",
+    "https://telegram.org/",
+    "https://t.me/example",
+    "https://www.bigbasket.com/",
+    "https://www.nykaa.com/",
+    "https://www.meesho.com/",
+    "https://www.makemytrip.com/",
+    "https://www.snapdeal.com/",
+    "https://www.dominos.co.in/",
   ])("does not flag official domain %s", async (url) => {
     expect(await runRule(lookalikeDomainRule, `Visit ${url}`)).toEqual([]);
   });
@@ -82,6 +125,7 @@ describe("lookalikeDomainRule", () => {
     "https://license.com/",
     "https://example.com/paytm-kyc",
     "https://notbrand.example.org/",
+    "https://vimeo.com/watch",
     "http://192.168.10.20/pay",
   ])("does not flag unrelated link %s", async (url) => {
     expect(await runRule(lookalikeDomainRule, `Visit ${url}`)).toEqual([]);

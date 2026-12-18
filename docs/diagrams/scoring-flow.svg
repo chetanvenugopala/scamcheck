@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="How ScamCheck scores findings">
+  <rect width="960" height="430" fill="#f7f5f0" rx="18" />
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#0b3b36">Scoring flow</text>
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f6b57" />
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#0b3b36">
+    <rect x="330" y="60" width="300" height="52" rx="14" fill="#ffffff" stroke="#0f6b57" stroke-width="2" />
+    <text x="480" y="91" text-anchor="middle">Rule findings: weight + strong</text>
+    <rect x="330" y="145" width="300" height="52" rx="14" fill="#ffffff" stroke="#0f6b57" stroke-width="2" />
+    <text x="480" y="176" text-anchor="middle">Add positive weights, cap at 100</text>
+    <polygon points="480,230 600,285 480,340 360,285" fill="#ffffff" stroke="#0f6b57" stroke-width="2" />
+    <text x="480" y="280" text-anchor="middle">Any strong</text>
+    <text x="480" y="300" text-anchor="middle" font-size="14" font-weight="500">signal?</text>
+    <rect x="120" y="365" width="170" height="46" rx="14" fill="#eaf4ee" stroke="#2f8f6b" stroke-width="2" />
+    <text x="205" y="393" text-anchor="middle" fill="#1f6b52">Low 0-24</text>
+    <rect x="395" y="365" width="170" height="46" rx="14" fill="#fff4e0" stroke="#b7791f" stroke-width="2" />
+    <text x="480" y="393" text-anchor="middle" fill="#8a5a12">Medium 25-59</text>
+    <rect x="670" y="365" width="170" height="46" rx="14" fill="#fde8e8" stroke="#b94a4a" stroke-width="2" />
+    <text x="755" y="393" text-anchor="middle" fill="#8f2f2f">High 60-100</text>
+  </g>
+  <g stroke="#0f6b57" stroke-width="2.5" fill="none" marker-end="url(#arrow2)">
+    <line x1="480" y1="112" x2="480" y2="145" />
+    <line x1="480" y1="197" x2="480" y2="230" />
+    <line x1="360" y1="285" x2="205" y2="365" />
+    <line x1="480" y1="340" x2="480" y2="365" />
+    <line x1="600" y1="285" x2="755" y2="365" />
+  </g>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5a7a74">
+    <text x="275" y="325" text-anchor="middle">No, score 0-24</text>
+    <text x="495" y="355" text-anchor="middle">No, 25-59</text>
+    <text x="685" y="325" text-anchor="middle">Yes, or 60+</text>
+    <text x="480" y="255" text-anchor="middle" fill="#0b3b36" font-weight="600">Yes</text>
+    <text x="480" y="320" text-anchor="middle" fill="#0b3b36" font-weight="600">No</text>
+  </g>
+  <text x="480" y="418" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5a7a74">A strong finding sets the minimum risk to Medium.</text>
+</svg>

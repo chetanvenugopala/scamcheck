@@ -27,8 +27,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f5f1e8",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f1e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1513" },
+  ],
 };
+
+// Runs before first paint so the saved theme never flashes the wrong colours.
+const THEME_SCRIPT = `(function(){try{var k="scamcheck-theme";var s=localStorage.getItem(k);var t=(s==="light"||s==="dark"||s==="system")?s:"system";var d=document.documentElement;d.dataset.theme=t;var dark=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);d.style.colorScheme=dark?"dark":"light";}catch(e){document.documentElement.dataset.theme="system";}})();`;
 
 export default function RootLayout({
   children,
@@ -36,7 +42,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className={`${dmSans.variable} ${fraunces.variable}`}>
         {children}
       </body>

@@ -1,20 +1,26 @@
 import Link from "next/link";
+import { BrandMark } from "./BrandMark";
 import { NavLinks } from "./NavLinks";
-import { ShieldCheckIcon } from "./icons";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./SiteHeader.module.css";
 
-export function SiteHeader() {
+export function SiteHeader({
+  variant = "default",
+}: {
+  variant?: "default" | "overlay";
+}) {
   return (
-    <header className={styles.header}>
+    <header
+      className={`${styles.header} ${variant === "overlay" ? styles.overlay : ""}`}
+    >
       <div className={`container ${styles.inner}`}>
         <Link href="/" className={styles.brand} aria-label="ScamCheck home">
-          <span className={styles.mark} aria-hidden="true">
-            <ShieldCheckIcon />
-          </span>
+          <BrandMark className={styles.mark} />
           <span className={styles.name}>ScamCheck</span>
         </Link>
         <div className={styles.right}>
           <NavLinks />
+          <ThemeToggle />
         </div>
       </div>
     </header>

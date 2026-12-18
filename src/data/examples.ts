@@ -18,7 +18,7 @@ export const EXAMPLES: readonly ExampleMessage[] = [
     kind: "scam",
     message:
       "Dear customer, your HDFC Bank account will be blocked today. Update your KYC immediately at http://hdfcbank-kyc-update.xyz/verify",
-    note: "A lookalike HDFC domain combines with KYC pressure and urgency.",
+    note: "A fake HDFC domain plus KYC pressure and urgency.",
   },
   {
     id: "scam-indiapost-fee",
@@ -26,7 +26,7 @@ export const EXAMPLES: readonly ExampleMessage[] = [
     kind: "scam",
     message:
       "India Post: Your parcel is held at the sorting hub due to unpaid customs duty of Rs 850. Pay now at http://indiapost-redelivery.top/pay to receive it today.",
-    note: "A lookalike India Post domain asks for a customs fee through a suspicious TLD.",
+    note: "A fake India Post domain asks for a customs fee on a risky domain ending.",
   },
   {
     id: "scam-job-fee",
@@ -66,7 +66,7 @@ export const EXAMPLES: readonly ExampleMessage[] = [
     kind: "normal",
     message:
       "482913 is your OTP for a purchase of INR 1,250 on SBI Card. Do not share it with anyone.",
-    note: "A normal OTP alert gives a code and warns the reader not to share it.",
+    note: "A normal OTP alert gives a code and warns you not to share it.",
   },
   {
     id: "normal-amazon-delivery",
@@ -74,7 +74,7 @@ export const EXAMPLES: readonly ExampleMessage[] = [
     kind: "normal",
     message:
       "Your Amazon order #402-7781234 has been delivered. Thanks for shopping with us.",
-    note: "A routine order update with no link, fee or personal-data request.",
+    note: "A routine order update with no link, fee or request for personal details.",
   },
   {
     id: "normal-interview",
@@ -122,7 +122,7 @@ export const EXAMPLES: readonly ExampleMessage[] = [
     kind: "normal",
     message:
       "Dear Customer, your KYC has been updated successfully. No action is needed.",
-    note: "A completed KYC confirmation does not ask the reader to update or verify.",
+    note: "A completed KYC confirmation does not ask you to update or verify.",
   },
   {
     id: "normal-app-store",
@@ -130,6 +130,6 @@ export const EXAMPLES: readonly ExampleMessage[] = [
     kind: "normal",
     message:
       "Download our new app from the Play Store to book gas cylinders: https://play.google.com/store/apps/details?id=com.example.gas",
-    note: "An app link on an official app store is not treated as side-loading.",
+    note: "An app link from the official Play Store is not treated as a risky install.",
   },
 ];

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="How a ScamCheck check flows">
+  <rect width="960" height="300" fill="#f7f5f0" rx="18" />
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#0b3b36">How a check flows</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f6b57" />
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#0b3b36">
+    <rect x="30" y="110" width="120" height="56" rx="14" fill="#ffffff" stroke="#0f6b57" stroke-width="2" />
+    <text x="90" y="138" text-anchor="middle">Message</text>
+    <rect x="185" y="110" width="135" height="56" rx="14" fill="#ffffff" stroke="#0f6b57" stroke-width="2" />
+    <text x="252" y="138" text-anchor="middle">POST /api/check</text>
+    <rect x="355" y="110" width="150" height="56" rx="14" fill="#ffffff" stroke="#0f6b57" stroke-width="2" />
+    <text x="430" y="138" text-anchor="middle">analyzeMessage()</text>
+    <rect x="540" y="110" width="120" height="56" rx="14" fill="#ffffff" stroke="#0f6b57" stroke-width="2" />
+    <text x="600" y="138" text-anchor="middle">11 rules</text>
+    <rect x="695" y="110" width="150" height="56" rx="14" fill="#ffffff" stroke="#0f6b57" stroke-width="2" />
+    <text x="770" y="138" text-anchor="middle">scoreFindings()</text>
+    <rect x="880" y="110" width="60" height="56" rx="14" fill="#0b3b36" stroke="#0b3b36" stroke-width="2" />
+    <text x="910" y="138" text-anchor="middle" fill="#ffffff" font-size="14">Result</text>
+  </g>
+  <g stroke="#0f6b57" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <line x1="150" y1="138" x2="185" y2="138" />
+    <line x1="320" y1="138" x2="355" y2="138" />
+    <line x1="505" y1="138" x2="540" y2="138" />
+    <line x1="660" y1="138" x2="695" y2="138" />
+    <line x1="845" y1="138" x2="880" y2="138" />
+  </g>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5a7a74">
+    <text x="600" y="95" text-anchor="middle">run in parallel</text>
+    <rect x="545" y="195" width="110" height="40" rx="10" fill="#eaf4ee" stroke="#8fb9a8" stroke-width="1.5" />
+    <text x="600" y="219" text-anchor="middle" fill="#0b3b36" font-weight="600">brands.ts</text>
+    <rect x="690" y="195" width="110" height="40" rx="10" fill="#eaf4ee" stroke="#8fb9a8" stroke-width="1.5" />
+    <text x="745" y="219" text-anchor="middle" fill="#0b3b36" font-weight="600">rdap.org</text>
+    <line x1="600" y1="166" x2="600" y2="195" stroke="#8fb9a8" stroke-width="2" marker-end="url(#arrow)" />
+    <line x1="745" y1="166" x2="745" y2="195" stroke="#8fb9a8" stroke-width="2" marker-end="url(#arrow)" />
+  </g>
+  <text x="480" y="278" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5a7a74">The message is never stored. Recent checks stay in the browser.</text>
+</svg>

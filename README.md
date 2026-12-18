@@ -8,17 +8,18 @@
 
 ScamCheck checks a suspicious SMS, WhatsApp message or link and explains the risk in plain English. Paste a message and it returns a **Low**, **Medium** or **High** risk level, a score out of 100, and a short list of reasons with the exact evidence behind each one.
 
-It is a portfolio project built with Next.js (App Router), TypeScript, Tailwind CSS v4 and shadcn-style components (clsx, tailwind-merge, lucide-react and framer-motion), with CSS Modules for the result, history and examples views, and Vitest for tests. There is no login, no paid API and no API key.
+It is built with Next.js (App Router), TypeScript, Tailwind CSS v4 and shadcn-style components (clsx, tailwind-merge, lucide-react and framer-motion), with CSS Modules for the checker, history and examples views, and Vitest for tests. There is no login, no paid API and no API key.
 
 <br/>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Live demo](https://img.shields.io/badge/live%20demo-not%20deployed%20yet-6b7280?style=for-the-badge)
-[![Vercel](https://img.shields.io/badge/Vercel-ready-000000?style=for-the-badge&logo=vercel&logoColor=white)](#deploy-to-vercel)
+[![Live demo](https://img.shields.io/badge/live%20demo-defined--scamcheck.vercel.app-0f6b57?style=for-the-badge)](https://defined-scamcheck.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-chetanvenugopala%2Fscamcheck-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/chetanvenugopala/scamcheck)
+[![Vercel](https://img.shields.io/badge/Vercel-deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](#deploy-to-vercel)
 ![Next.js](https://img.shields.io/badge/Next.js-16.5.3-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-133%20passing-brightgreen?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-169%20passing-brightgreen?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/platform-mobile--first%20web-brightgreen?style=for-the-badge)
 
 </div>
@@ -27,30 +28,32 @@ It is a portfolio project built with Next.js (App Router), TypeScript, Tailwind 
 
 | Need | Go to |
 | --- | --- |
-| Try the checker | Run locally and open `http://localhost:3000/check` (there is no live demo yet) |
-| See 15 live examples | Run locally and open `http://localhost:3000/examples` |
+| Try the checker | [Open the live checker](https://defined-scamcheck.vercel.app/check) |
+| See 15 live examples | [Open the live examples](https://defined-scamcheck.vercel.app/examples) |
 | View the screenshots | [UI preview](#ui-preview) |
 | Understand the checks | [How it works](#how-it-works) |
 | Run the project | [Run locally](#run-locally) |
+| Source code | [GitHub repository](https://github.com/chetanvenugopala/scamcheck) |
 | Publish the site | [Deploy to Vercel](#deploy-to-vercel) |
-| Report a problem | [Problems and updates](#problems-and-updates) |
+| Report a problem | [GitHub issues](https://github.com/chetanvenugopala/scamcheck/issues) |
 
 > **Two pages, one deployment:** The landing page lives at `/`, and the app lives at `/check` and `/examples`. Old paths (`/checker`, `/app`, `/scan`) redirect to `/check`.
 
 ## How to use it
 
 1. **Open the landing page** at `/` to see what ScamCheck checks.
-2. **Open the checker** at `/check` and paste an SMS, WhatsApp message or link into the aquarium text box. You can also pick one of the three quick sample buttons below it.
+2. **Open the checker** at `/check`. The whole page is an animated aquarium with a chat box floating inside it. Paste an SMS, WhatsApp message or link into the chat box, or pick one of the three example buttons.
 3. **Run the check** with the arrow button or **Ctrl/Cmd + Enter**. The server checks the message live.
-4. **Read the report** below the aquarium: risk level, score out of 100, each finding with its weight and evidence, and any domain-age result.
-5. **Review recent checks** in the history list. History stays in this browser only. Use **Clear** to remove recent checks.
+4. **Read the reply** in the same chat box. Results appear as chat bubbles: Low, Medium or High risk, the score out of 100, each reason with its weight and evidence, and the link and domain lookup info.
+5. **Review recent checks** in the glass history panel below. History stays in this browser only. Use **Clear history** to remove recent checks.
+6. **Pick a theme** with the header toggle: System, Light or Dark. System follows your device or browser color scheme by default. The choice is saved in this browser and applies before the page paints.
 
-You can also open `/examples` to run all 15 example messages through `/api/check` at once.
+You can also open `/examples` to run all 15 example messages through `/api/check` at once. Every page has a footer with a small **Support the creator** link to the GitHub repository.
 
 | Path | What it shows |
 | --- | --- |
-| `/` | Landing page with the animated ScamCheck workflow hero |
-| `/check` | Checker: aquarium message box, sample buttons, result card and browser history |
+| `/` | Landing page: workflow hero, scrolling brand ticker, feature cards, three steps and a call to action |
+| `/check` | Full-page aquarium with a glass header, floating chat box, chat-bubble results and browser history |
 | `/examples` | 15 example messages, each checked live through `/api/check` |
 | `/checker`, `/app`, `/scan` | Redirect to `/check` (configured in `next.config.ts`) |
 | `POST /api/check` | JSON API that accepts `{ "text": "..." }` (1–4,000 characters) |
@@ -67,15 +70,15 @@ You can also open `/examples` to run all 15 example messages through `/api/check
 
 ## UI preview
 
-> The screenshots below show the current app on desktop and mobile. Try the real thing locally at `http://localhost:3000`.
+> The screenshots below show the current app on desktop and mobile. Try the live site at [defined-scamcheck.vercel.app](https://defined-scamcheck.vercel.app), or run it locally at `http://localhost:3000`.
 
 ![ScamCheck landing page with the animated workflow hero](docs/screenshots/landing.png)
 
-| Landing page | Checker with the aquarium message box |
+| Landing page | Checker: full-page aquarium chat |
 | --- | --- |
 | ![Landing page](docs/screenshots/landing.png) | ![Checker input](docs/screenshots/check-top.png) |
 
-| Risk report with reasons and evidence | Examples page, checked live |
+| Risk report as a chat bubble | Examples page, checked live |
 | --- | --- |
 | ![Risk report](docs/screenshots/check-result.png) | ![Examples page](docs/screenshots/examples.png) |
 
@@ -87,97 +90,29 @@ You can also open `/examples` to run all 15 example messages through `/api/check
 
 ### 1. System architecture
 
-```mermaid
-flowchart LR
-    subgraph Browser["Browser"]
-        Landing["Landing page /"]
-        Checker["Checker /check"]
-        Examples["Examples /examples"]
-        History[("localStorage<br/>recent checks")]
-    end
-
-    subgraph Server["Next.js server"]
-        API["POST /api/check"]
-        Analyze["analyzeMessage()"]
-        Registry["Rule registry<br/>11 rules"]
-        Score["scoreFindings()"]
-    end
-
-    RDAP["rdap.org<br/>RDAP domain lookup"]
-    Brands["src/data/brands.ts<br/>26 brands"]
-
-    Landing --> Checker
-    Checker -->|"message text"| API
-    Examples -->|"15 messages in parallel"| API
-    API --> Analyze
-    Analyze --> Registry
-    Registry --> Brands
-    Registry -->|"domain name only"| RDAP
-    Analyze --> Score
-    Score -->|"RiskReport JSON"| API
-    API -->|"verdict, findings, domain checks"| Checker
-    API --> Examples
-    Checker --> History
-    History --> Checker
-```
+![ScamCheck data flow](docs/diagrams/data-flow.svg)
 
 ### 2. Check flow
 
-```mermaid
-sequenceDiagram
-    actor User
-    participant Checker as Checker /check
-    participant API as POST /api/check
-    participant Analyze as analyzeMessage()
-    participant Rules as 11 rules (parallel)
-    participant RDAP as rdap.org
-    participant Store as Browser localStorage
-
-    User->>Checker: Paste a message and submit (Ctrl/Cmd + Enter)
-    Checker->>API: { text }
-    API->>API: Trim and check 1–4,000 characters
-    API->>Analyze: analyzeMessage(text)
-    Analyze->>Analyze: Normalize text and extract links
-    Analyze->>Rules: Run enabled rules with Promise.all
-    Rules->>RDAP: Look up domain age for link domains
-    RDAP-->>Rules: registration date or unavailable
-    Rules-->>Analyze: RuleFinding[]
-    Analyze->>Analyze: scoreFindings() builds RiskReport
-    Analyze-->>API: RiskReport
-    API-->>Checker: JSON with Cache-Control: no-store
-    Checker->>Store: Save recent check (last 6)
-    Checker-->>User: Show risk, score, reasons and evidence
-```
+![How a ScamCheck check flows](docs/diagrams/check-flow.svg)
 
 ### 3. Scoring
 
-```mermaid
-flowchart TD
-    F["Rule findings<br/>weight + strong flag"] --> Sum["Add positive weights<br/>cap the total at 100"]
-    Sum --> S{"Any finding with<br/>strong = true?"}
-    S -- "Yes" --> M1{"Score 60 or more?"}
-    S -- "No" --> T{"Score range"}
-    M1 -- Yes --> High["High<br/>60–100"]
-    M1 -- No --> Medium1["Medium<br/>floor applies below 25"]
-    T -- "0–24" --> Low["Low<br/>0–24"]
-    T -- "25–59" --> Medium2["Medium<br/>25–59"]
-    T -- "60–100" --> High
-```
+![How ScamCheck scores findings](docs/diagrams/scoring-flow.svg)
 
 Scoring never checks a rule id, title or category. It reads only `weight` and `strong`, so a new rule works through the same path. A strong finding can never produce a Low result.
 
 ### 4. Project layout
 
-```mermaid
-flowchart TD
-    App["src/app<br/>pages and API route"] --> UI["src/components<br/>Checker, result, history, examples, hero, aquarium"]
-    App --> Rules["src/rules<br/>registry, scoring, link / brand / message rules"]
-    App --> Lib["src/lib<br/>analyze, extract links, domains, RDAP, history"]
-    Rules --> Data["src/data<br/>brands, message signals, TLDs, shorteners, examples, samples"]
-    Lib --> Data
-    Tests["tests<br/>133 Vitest tests"] --> Rules
-    Tests --> Lib
-    Tests --> App
+Project layout (short form):
+
+```
+src/app        pages and API route
+src/components Checker, result, history, examples, hero, aquarium
+src/rules      registry, scoring, link / brand / message rules
+src/lib        analyze, extract links, domains, RDAP, history
+src/data       brands, message signals, TLDs, shorteners, examples, samples
+tests          169 Vitest tests
 ```
 
 ### The 11 detection rules
@@ -196,7 +131,7 @@ flowchart TD
 | `message.otp-request` | `rules/message/otp.ts` | Asks to share or enter an OTP, PIN, CVV or card detail; ignores warnings such as “do not share your OTP”; strong when a link is present | +40 with link / +26 without | Yes / No |
 | `message.apk-install` | `rules/message/apk.ts` | APK file or install request; app install from a non-app-store link; official Play Store / App Store links are ignored | +36 APK / +32 app | Yes |
 
-The brand list has 26 Indian and global brands and services, including Paytm, PhonePe, Google Pay, SBI, HDFC Bank, ICICI Bank, Amazon, Flipkart, India Post, DHL, FedEx, Income Tax Department, EPFO, Airtel, Jio, Axis Bank, Kotak, RBI, IRCTC, LIC, NPCI/UPI, Myntra, Swiggy, Zomato, Uber and Ola.
+The brand list has 39 Indian and global brands and services, including Paytm, PhonePe, Google Pay, SBI, HDFC Bank, ICICI Bank, Axis Bank, Amazon, Flipkart, Myntra, Meesho, Nykaa, BigBasket, Snapdeal, MakeMyTrip, India Post, DHL, FedEx, Blue Dart, Airtel, Jio, Vi, IRCTC, Income Tax Department, EPFO, RBI, LIC, NPCI/UPI, Netflix, Swiggy, Zomato, Domino's, Uber, Ola, Microsoft, Apple, WhatsApp and Telegram. The landing page ticker scrolls through the same list, right to left, and pauses on hover.
 
 ### Avoiding false alarms
 
@@ -255,9 +190,10 @@ Errors are JSON too:
 - **Real domain-age lookups.** Link domains are checked against public RDAP records through `rdap.org`, with a 2.5 second timeout and a graceful fallback when RDAP fails or has no record.
 - **Plain-English output.** Every finding has a title, a reason, a weight and evidence such as matched words, link hosts or registration dates.
 - **Browser-only history.** The six most recent checks stay in `localStorage`. Nothing is stored on the server.
-- **Landing page and app in one deployment.** `/` uses an animated workflow hero. `/check` and `/examples` share the app header and footer, with redirects from `/checker`, `/app` and `/scan`.
-- **Aquarium message box.** The checker input is a pixel-art aquarium rendered on a canvas with framer-motion. Submit runs the same analysis, Ctrl/Cmd + Enter works, and sample buttons and the result card stay below it.
-- **Mobile-first UI.** The landing page, checker and live examples page share the same ScamCheck palette and type.
+- **Landing page and app in one deployment.** `/` uses an animated workflow hero and an endless brand ticker. `/examples` uses the shared app header and footer, with redirects from `/checker`, `/app` and `/scan`.
+- **Full-page aquarium checker.** `/check` is a pixel-art aquarium rendered on a canvas that fills the whole viewport, edge to edge and under the glass header. The chat box floats inside the water. Submitting a message adds your bubble and a reply bubble with the risk level, reasons and link info. Results scroll in the same chat box, and the history panel sits below it.
+- **Simple shield logo.** One clean lime-on-teal shield mark is used in the header, footer, hero, checker, README and favicon (`src/app/icon.svg`).
+- **Mobile-first UI.** Landing, checker and examples work on phones and desktops. The aquarium stays full-bleed on both, and the chat box fills the width on small screens.
 
 ## Run locally
 
@@ -272,7 +208,7 @@ npm run dev
 Other scripts:
 
 ```bash
-npm test          # 133 Vitest tests in 10 files
+npm test          # 169 Vitest tests in 11 files
 npm run typecheck # tsc --noEmit
 npm run build     # production build
 npm run start     # serve the production build
@@ -284,23 +220,26 @@ Routes to open in the browser:
 - `http://localhost:3000/check` — checker
 - `http://localhost:3000/examples` — 15 live examples
 
-The test suite has **133 tests** in 10 files:
+The test suite has **169 tests** in 11 files:
 
 - `tests/scoring.test.ts` — thresholds, capping, ignored invalid weights and the strong-signal floor.
 - `tests/rules.link.test.ts` — raw IP, shortener, suspicious TLD and RDAP domain age.
-- `tests/rules.brand.test.ts` — official domains, lookalikes, leetspeak/typos, punycode and non-matches such as `kubernetes.io`.
+- `tests/rules.brand.test.ts` — the 39-brand list, official domains, lookalikes, leetspeak/typos, punycode and non-matches such as `kubernetes.io` and `vimeo.com`.
 - `tests/rules.message.test.ts` — each message rule, including OTP warnings versus requests and app-store exemptions.
 - `tests/analyze.test.ts` — registry shape, rule isolation, lookup sharing and the 15 example verdicts.
 - `tests/extract-links.test.ts`, `tests/domains.test.ts`, `tests/rdap.test.ts` — parsing, normalization, RDAP responses, timeouts, errors and caching.
 - `tests/api-check.test.ts`, `tests/history.test.ts` — API validation and localStorage guards.
+- `tests/theme.test.ts` — theme choice validation, cycling and system preference resolution.
 
 ## Deploy to Vercel
+
+ScamCheck is deployed at [https://defined-scamcheck.vercel.app](https://defined-scamcheck.vercel.app). The source code is at [https://github.com/chetanvenugopala/scamcheck](https://github.com/chetanvenugopala/scamcheck).
 
 The project needs no `vercel.json`, no build overrides and no environment variables. Vercel detects Next.js automatically. The `/checker`, `/app` and `/scan` redirects come from `next.config.ts` and deploy with the app.
 
 ### Option A: Vercel dashboard
 
-1. Push this folder to a GitHub, GitLab or Bitbucket repository.
+1. Use the GitHub repository at [chetanvenugopala/scamcheck](https://github.com/chetanvenugopala/scamcheck), or push this folder to your own GitHub, GitLab or Bitbucket repository.
 2. In Vercel, choose **Add New → Project** and import the repository.
 3. Keep the detected settings: Framework preset **Next.js**, install command `npm install`, build command `next build`, output `.next`.
 4. Leave environment variables empty. Click **Deploy**.
@@ -328,7 +267,7 @@ No secrets or API keys are needed in either option. The server route calls `rdap
 ## Known Limitations
 
 - **In-memory rules, no database.** Detection rules are code in this repository and run in memory on each request. There is no database, no machine-learning model and no stored reputation feed. A new scam pattern needs a code change and a new deploy.
-- **No live deployment yet.** The production site is not published. Use the local steps above or deploy it with Vercel.
+- **Live site.** The app is deployed at [https://defined-scamcheck.vercel.app](https://defined-scamcheck.vercel.app). Domain age lookups need outbound access to `rdap.org`.
 - **Not a guarantee.** A new scam that uses no known brand, phrase or link pattern can still be Low risk.
 - **Does not open or inspect files.** ScamCheck does not open links, download files, read APK contents or query the sender's phone number.
 - **RDAP can be unavailable.** Coverage depends on the registry behind each TLD. If a registry does not answer or has no record, the domain-age rule is skipped and the other rules continue.
@@ -340,25 +279,26 @@ No secrets or API keys are needed in either option. The server route calls `rdap
 ```text
 src/
   app/
-    layout.tsx                     fonts, metadata and global styles
+    layout.tsx                     fonts, metadata, theme script and global styles
     page.tsx                       landing page (server shell)
-    (app)/layout.tsx               app header and footer for /check and /examples
-    (app)/check/page.tsx           checker page (server shell)
+    (app)/layout.tsx               app header and footer for /examples
     (app)/examples/page.tsx        examples page (server shell)
+    check/page.tsx                 full-page aquarium checker with glass header and footer
     api/check/route.ts             POST /api/check
-    globals.css                    Tailwind import, theme tokens and shared styles
-    icon.svg                       ScamCheck icon
+    globals.css                    Tailwind import, light and dark tokens, ticker and shared styles
+    icon.svg                       ScamCheck favicon and brand mark
   components/
-    Checker.tsx                    client state, fetch, history orchestration
-    ui/ai-saas-workflow-hero.tsx   landing hero, nav and animated workflow
-    ui/aquarium-prompt.tsx         pixel aquarium, prompt textarea and submit button
-    ResultCard.tsx                 risk colour, score ring, summary, metadata
-    ReasonList.tsx                 generic findings, evidence and weights
-    HistoryList.tsx                recent checks from localStorage
+    Checker.tsx                    aquarium chat: input, bubbles, fetch, history
+    ChatReport.tsx                 chat-bubble report: risk, score, reasons, link info
+    BrandMark.tsx                  inline SVG shield mark used across the UI
+    ThemeToggle.tsx                header control for system, light and dark themes
+    ui/ai-saas-workflow-hero.tsx   landing hero, nav, animated workflow and brand ticker
+    ui/aquarium-prompt.tsx         full-viewport pixel aquarium canvas backdrop (light and dark)
+    HistoryList.tsx                recent checks from localStorage (glass panel)
     ExamplesGrid.tsx               calls /api/check for all examples on mount
     SiteHeader.tsx, NavLinks.tsx, SiteFooter.tsx, RiskBadge.tsx, icons.tsx
   data/
-    brands.ts                      26 protected brands, official domains and typo targets
+    brands.ts                      39 protected brands, official domains and typo targets
     message-signals.ts             regex lists for urgency, KYC, fees, lottery, OTP, APK
     suspicious-tlds.ts             risky TLD list
     url-shorteners.ts              known shortener hosts
@@ -373,6 +313,7 @@ src/
     rule-utils.ts                  regex match helpers and evidence formatting
     report.ts, history.ts          runtime guards and localStorage helpers
     limits.ts                      shared 4,000-character limit
+    theme.ts                       theme choice helpers and storage key
     utils.ts                       cn() helper (clsx + tailwind-merge)
   rules/
     types.ts                       Rule, RuleInput, RuleContext, RuleFinding, RiskReport
@@ -381,7 +322,7 @@ src/
     link/                          raw-ip, url-shortener, suspicious-tld, new-domain
     brand/                         lookalike-domain
     message/                       urgency, kyc, fee, lottery, otp, apk
-tests/                             133 Vitest tests (rules, scoring, extraction, RDAP, API, history)
+tests/                             169 Vitest tests (rules, scoring, extraction, RDAP, API, history, theme)
 docs/screenshots/                  desktop and mobile screenshots
 next.config.ts                     allowed dev origins, redirects and dev settings
 postcss.config.mjs                 Tailwind CSS PostCSS plugin
@@ -400,11 +341,11 @@ To add a brand instead, add one entry to `src/data/brands.ts` (official domains,
 
 ## Problems and updates
 
-There is no public issue tracker, release page or changelog yet. Until the repository and site are published, report problems directly to the project owner. Known limits are listed under [Known Limitations](#known-limitations).
+Report bugs and request changes in [GitHub issues](https://github.com/chetanvenugopala/scamcheck/issues). Known limits are listed under [Known Limitations](#known-limitations).
 
 ## Contributing
 
-Issues and pull requests are welcome once the repository is published. Keep changes focused, run `npm test` and `npm run typecheck` before you open a pull request, and do not commit `node_modules`, `.next` or build output. When you touch a rule, add or update a test for it.
+Issues and pull requests are welcome in the [GitHub repository](https://github.com/chetanvenugopala/scamcheck). Keep changes focused, run `npm test` and `npm run typecheck` before you open a pull request, and do not commit `node_modules`, `.next` or build output. When you touch a rule, add or update a test for it.
 
 ## License
 
@@ -416,7 +357,7 @@ MIT — see [LICENSE](LICENSE).
 
 ### Project history
 
-[Read the problems and updates →](#problems-and-updates) · [View the deployment guide →](#deploy-to-vercel)
+[Source on GitHub →](https://github.com/chetanvenugopala/scamcheck) · [Read the problems and updates →](#problems-and-updates) · [View the deployment guide →](#deploy-to-vercel)
 
 </div>
 

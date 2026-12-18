@@ -3,6 +3,11 @@
   flex-direction: column;
   gap: 0.9rem;
   padding: clamp(1.1rem, 2.6vw, 1.5rem);
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
 }
 
 .head {
@@ -19,7 +24,11 @@
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--glass-text);
+}
+
+.wrap :global(.kicker) {
+  color: var(--accent);
 }
 
 .trashIcon {
@@ -56,8 +65,8 @@
 }
 
 .row:hover {
-  border-color: var(--line);
-  background: var(--surface-2);
+  border-color: var(--glass-chip-border);
+  background: var(--glass-chip-bg);
 }
 
 .row:focus-visible {
@@ -78,7 +87,7 @@
 .snippet {
   min-width: 0;
   overflow: hidden;
-  color: var(--ink-soft);
+  color: var(--glass-text-soft);
   font-size: 0.86rem;
   line-height: 1.45;
   text-overflow: ellipsis;
@@ -94,19 +103,19 @@
 }
 
 .score {
-  color: var(--ink);
+  color: var(--glass-text);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
 }
 
 .score span {
-  color: var(--ink-faint);
+  color: var(--glass-text-faint);
   font-weight: 400;
 }
 
 .when {
-  color: var(--ink-muted);
+  color: var(--glass-text-muted);
   font-size: 0.68rem;
 }
 

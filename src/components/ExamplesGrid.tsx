@@ -138,8 +138,8 @@ export function ExamplesGrid({
             </h2>
             <p className={styles.summaryNote}>
               {loading
-                ? "Each message is sent to /api/check when this page opens. No verdicts are precomputed."
-                : "Counts come from the API responses on this page. Re-run them at any time."}
+                ? "Each message is sent to /api/check when this page opens. No verdicts are stored."
+                : "Counts come from the API responses on this page. You can re-run them at any time."}
             </p>
           </div>
           <button

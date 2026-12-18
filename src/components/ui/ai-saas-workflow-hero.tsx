@@ -11,7 +11,10 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { BRANDS } from "@/data/brands";
 import { cn } from "@/lib/utils";
+import { BrandMark } from "@/components/BrandMark";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export interface NavLinkItem {
   label: string;
@@ -123,18 +126,13 @@ function SmartLink({
   );
 }
 
-const PROTECTED_BRAND_NAMES = [
-  "HDFC Bank",
-  "SBI",
-  "PhonePe",
-  "Paytm",
-  "India Post",
-  "Amazon",
-];
+const BRAND_DOT = (
+  <span className="block h-1.5 w-1.5 rounded-full bg-primary/70" />
+);
 
-export const DEFAULT_LOGOS: LogoItem[] = PROTECTED_BRAND_NAMES.map((name) => ({
-  name,
-  symbol: <ShieldCheck className="h-4 w-4" />,
+export const DEFAULT_LOGOS: LogoItem[] = BRANDS.map((brand) => ({
+  name: brand.name,
+  symbol: BRAND_DOT,
 }));
 
 export const DEFAULT_WORKFLOW_NODES: WorkflowNodeItem[] = [
@@ -142,17 +140,17 @@ export const DEFAULT_WORKFLOW_NODES: WorkflowNodeItem[] = [
     id: "links",
     title: "Links",
     iconName: "links",
-    metric: "Every link is extracted and its host is checked",
+    metric: "Every link is checked",
     description:
-      "Raw IP hosts, URL shorteners, risky TLDs and brand-new domains from live RDAP records.",
+      "Raw IP hosts, URL shorteners, risky domain endings and newly registered domains.",
   },
   {
     id: "brands",
     title: "Brands",
     iconName: "brands",
-    metric: "26 protected Indian and global brands",
+    metric: `${BRANDS.length} protected Indian and global brands`,
     description:
-      "Lookalike, typo and punycode domains that imitate banks, UPI apps, couriers and more.",
+      "Lookalike, typo and encoded domains that imitate banks, UPI apps, shops, couriers and social apps.",
   },
   {
     id: "wording",
@@ -160,7 +158,7 @@ export const DEFAULT_WORKFLOW_NODES: WorkflowNodeItem[] = [
     iconName: "wording",
     metric: "Urgency, KYC, fees, prizes, OTPs and APKs",
     description:
-      "Scam phrases such as blocked accounts, registration fees and prize claims are matched in plain text.",
+      "Scam wording such as blocked accounts, registration fees and prize claims is matched in plain text.",
   },
   {
     id: "score",
@@ -168,7 +166,7 @@ export const DEFAULT_WORKFLOW_NODES: WorkflowNodeItem[] = [
     iconName: "score",
     metric: "Low, Medium or High with a score out of 100",
     description:
-      "Weighted findings produce a plain-English verdict with the exact evidence behind it.",
+      "Each finding carries a weight and the evidence behind it, so the verdict is easy to check.",
   },
 ];
 
@@ -203,10 +201,10 @@ export default function AiSaasHero({
       { label: "Check a message", variant: "primary", href: "/check" },
     ],
   },
-  badge = { text: "Scam checks for Indian UPI and SMS", href: "#how-it-works" },
+  badge = { text: "Checks messages and links", href: "#how-it-works" },
   headline = { line1: "Know before", line2: "you", highlight: "tap." },
-  subheadline = "Paste a suspicious SMS, WhatsApp message or link. ScamCheck checks it live and explains the risk in plain English, in seconds.",
-  primaryAction = { label: "See live examples", href: "/examples" },
+  subheadline = "Paste a suspicious SMS, WhatsApp message or link. ScamCheck checks it live and explains the risk in plain English.",
+  primaryAction = { label: "See 15 examples", href: "/examples" },
   secondaryAction = { label: "Check a message", href: "/check" },
   workflow = { nodes: DEFAULT_WORKFLOW_NODES },
   socialProof = {
@@ -270,9 +268,7 @@ export default function AiSaasHero({
             href={navigation.logo?.href ?? "/"}
             className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground transition-opacity duration-200 hover:opacity-90 sm:text-2xl"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-              <ShieldCheck className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
-            </span>
+            <BrandMark className="h-8 w-8 rounded-lg shadow-xs" />
             {navigation.logo?.text ?? "ScamCheck"}
           </SmartLink>
 
@@ -284,53 +280,58 @@ export default function AiSaasHero({
               <SmartLink
                 key={link.label}
                 href={link.href}
-                className="text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground lg:text-sm"
+                className={`text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground lg:text-sm ${
+                  link.href.startsWith("#") ? "hidden lg:inline-flex" : "inline-flex"
+                }`}
               >
                 {link.label}
               </SmartLink>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
-            {navigation.actions?.map((action) => {
-              if (action.variant === "primary") {
+          <div className="flex items-center gap-2 md:gap-3">
+            <ThemeToggle />
+            <div className="hidden items-center gap-3 md:flex">
+              {navigation.actions?.map((action) => {
+                if (action.variant === "primary") {
+                  return (
+                    <SmartLink
+                      key={action.label}
+                      href={action.href ?? "/check"}
+                      onClick={action.onClick}
+                      className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-sm transition-colors duration-200 hover:bg-primary/90"
+                    >
+                      {action.label}
+                    </SmartLink>
+                  );
+                }
                 return (
                   <SmartLink
                     key={action.label}
-                    href={action.href ?? "/check"}
+                    href={action.href ?? "#how-it-works"}
                     onClick={action.onClick}
-                    className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-sm transition-colors duration-200 hover:bg-primary/90"
+                    className="hidden h-10 items-center justify-center whitespace-nowrap rounded-lg px-3.5 text-xs font-medium text-foreground transition-colors duration-200 hover:bg-muted lg:inline-flex"
                   >
                     {action.label}
                   </SmartLink>
                 );
-              }
-              return (
-                <SmartLink
-                  key={action.label}
-                  href={action.href ?? "#how-it-works"}
-                  onClick={action.onClick}
-                  className="inline-flex h-10 items-center justify-center rounded-lg px-3.5 text-xs font-medium text-foreground transition-colors duration-200 hover:bg-muted"
-                >
-                  {action.label}
-                </SmartLink>
-              );
-            })}
-          </div>
+              })}
+            </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground transition-colors duration-200 hover:bg-muted md:hidden"
-            aria-expanded={mobileMenuOpen}
-            aria-label="Toggle navigation menu"
-          >
-            {mobileMenuOpen ? (
-              <X className="h-4 w-4" />
-            ) : (
-              <Menu className="h-4 w-4" />
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground transition-colors duration-200 hover:bg-muted md:hidden"
+              aria-expanded={mobileMenuOpen}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
+          </div>
 
           {mobileMenuOpen && (
             <div className="absolute left-0 top-full z-50 mt-2 w-full rounded-xl border border-border bg-card p-6 shadow-xl md:hidden">
@@ -391,10 +392,10 @@ export default function AiSaasHero({
                 </div>
               ))}
 
-            <h1 className="mb-6 text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[3.85rem]">
+            <h1 className="mb-6 text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[3.85rem]">
               {headline.line1 ?? "Know before"}{" "}
               <br className="hidden sm:inline" />
-              {headline.line2 ?? "you"} <br className="hidden sm:inline" />
+              {headline.line2 ?? "you"}{" "}
               <span className="font-bold text-primary">{headline.highlight}</span>
             </h1>
 
@@ -562,9 +563,7 @@ export default function AiSaasHero({
                   <div className="z-10 my-auto flex items-center justify-center">
                     <div className="group relative">
                       <div className="absolute -inset-2 animate-pulse rounded-xl bg-primary/20 blur-xs" />
-                      <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/25 transition-transform duration-200 active:scale-95">
-                        <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                      </div>
+                      <BrandMark className="relative h-11 w-11 rounded-xl shadow-md shadow-primary/25" />
                     </div>
                   </div>
 
@@ -602,9 +601,9 @@ export default function AiSaasHero({
           </div>
         </div>
 
-        <div className="mt-8 border-t border-border/40 pb-12 pt-8 sm:mt-10 sm:pb-16 sm:pt-10">
+        <div className="mt-8 border-t border-border/40 pb-10 pt-8 sm:mt-10 sm:pb-14 sm:pt-10">
           {socialProof?.kicker && (
-            <div className="mb-7 flex items-center justify-center gap-2.5">
+            <div className="mb-6 flex items-center justify-center gap-2.5">
               <PixelCrosshair
                 size={11}
                 className="text-muted-foreground/60"
@@ -619,38 +618,30 @@ export default function AiSaasHero({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 opacity-75 transition-opacity duration-200 hover:opacity-95 sm:gap-x-8">
-            {socialProof?.logos?.map((logo, index) => (
-              <React.Fragment key={logo.name}>
+          <div
+            className="brand-ticker"
+            role="region"
+            aria-label={`${socialProof?.logos?.length ?? 0} brands checked by ScamCheck`}
+          >
+            <div className="brand-ticker-track">
+              {[0, 1].map((copy) => (
                 <div
-                  className="group flex cursor-default items-center gap-2 text-foreground/80 transition-colors duration-200 hover:text-foreground"
-                  title={logo.name}
+                  key={copy}
+                  className="brand-ticker-group"
+                  aria-hidden={copy === 1 ? "true" : undefined}
                 >
-                  <span className="text-foreground/70 transition-colors duration-200 group-hover:text-primary">
-                    {logo.symbol}
-                  </span>
-                  <span className="text-xs font-semibold tracking-tight sm:text-sm">
-                    {logo.name}
-                  </span>
+                  {socialProof?.logos?.map((logo) => (
+                    <div
+                      key={`${copy}-${logo.name}`}
+                      className="flex shrink-0 items-center gap-2 rounded-full border border-border/70 bg-background/80 px-3.5 py-2 text-xs font-semibold tracking-tight text-foreground/80 shadow-[0_1px_0_rgba(17,36,31,0.04)] sm:text-sm"
+                      title={logo.name}
+                    >
+                      <span className="flex items-center">{logo.symbol}</span>
+                      <span className="whitespace-nowrap">{logo.name}</span>
+                    </div>
+                  ))}
                 </div>
-                {index < (socialProof.logos?.length ?? 0) - 1 && (
-                  <span
-                    className="hidden select-none text-xs text-border sm:inline-block"
-                    aria-hidden="true"
-                  >
-                    |
-                  </span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-
-          <div className="mt-8 flex justify-center">
-            <div
-              className="relative h-0.5 w-24 overflow-hidden rounded-full bg-muted"
-              role="presentation"
-            >
-              <div className="absolute left-1/2 top-0 h-full w-4 -translate-x-1/2 rounded-full bg-primary transition-transform duration-300" />
+              ))}
             </div>
           </div>
         </div>
